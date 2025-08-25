@@ -1,0 +1,77 @@
+local Players = game:GetService("Players")
+local TeleportService = game:GetService("TeleportService")
+local player = Players.LocalPlayer
+
+-- Check if Anti-Scam is already off (simulate with Attribute)
+if player:GetAttribute("AntiScamOff") then
+	return -- Do not show GUI again
+end
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "RejoinScreen"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- Create background frame
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0.6, 0, 0.4, 0)
+frame.Position = UDim2.new(0.2, 0, 0.3, 0)
+frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+frame.BackgroundTransparency = 0.2
+frame.BorderSizePixel = 0
+frame.Parent = screenGui
+
+-- Create TextLabel
+local label = Instance.new("TextLabel")
+label.Size = UDim2.new(1, -20, 0.7, -20)
+label.Position = UDim2.new(0, 10, 0, 10)
+label.BackgroundTransparency = 1
+label.TextColor3 = Color3.fromRGB(255, 255, 255)
+label.TextWrapped = true
+label.Font = Enum.Font.SourceSans
+label.TextSize = 15
+label.Text = [[🚫 Script is Blocked.
+Follow this instruction.
+1) Turn off Anti-Scam
+2) Rejoin the game
+3) Execute our script 
+     Made by: Jamal ]] 
+label.Parent = frame
+
+-- Create Turn Off Button
+local offButton = Instance.new("TextButton")
+offButton.Size = UDim2.new(0.4, 0, 0.15, 0)
+offButton.Position = UDim2.new(0.3, 0, 0.75, 0)
+offButton.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+offButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+offButton.Font = Enum.Font.SourceSansBold
+offButton.TextSize = 12
+offButton.Text = "Turn Off Anti-Scam"
+offButton.Parent = frame
+
+-- Create Rejoin Button
+local rejoinButton = Instance.new("TextButton")
+rejoinButton.Size = UDim2.new(0.4, 0, 0.15, 0)
+rejoinButton.Position = UDim2.new(0.3, 0, 0.92, 0)
+rejoinButton.BackgroundColor3 = Color3.fromRGB(0, 122, 255)
+rejoinButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+rejoinButton.Font = Enum.Font.SourceSansBold
+rejoinButton.TextSize = 12
+rejoinButton.Text = "Rejoin"
+rejoinButton.Visible = false -- hidden until Anti-Scam off
+rejoinButton.Parent = frame
+
+-- Turn Off Anti-Scam simulation
+offButton.MouseButton1Click:Connect(function()
+	player:SetAttribute("AntiScamOff", true)
+	offButton.Visible = false
+	rejoinButton.Visible = true
+	label.Text = "✅ Anti-Scam is Off. You can now rejoin."
+end)
+
+-- Rejoin Function
+rejoinButton.MouseButton1Click:Connect(function()
+	screenGui:Destroy() -- remove GUI forever in this session
+	TeleportService:Teleport(game.PlaceId, player)
+end)
